@@ -5,3 +5,18 @@
 *.tfvars.json
 crash.log
 *.log
+
+# Ansible sensitive files
+*.retry
+vault-password*
+inventory/*/secrets*
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials
+
+# Backup files
+*.backup

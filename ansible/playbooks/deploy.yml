@@ -1,0 +1,48 @@
+---
+- name: Deploy FlightOps Application to EKS
+  hosts: control
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Check Kubernetes manifests directory
+      ansible.builtin.stat:
+        path: "{{ manifest_dir }}"
+      register: manifest_directory
+
+    - name: Verify manifests directory exists
+      ansible.builtin.assert:
+        that:
+          - manifest_directory.stat.exists
+          - manifest_directory.stat.isdir
+        fail_msg: "Kubernetes manifests directory was not found."
+
+    - name: Find Kubernetes YAML files
+      ansible.builtin.find:
+        paths: "{{ manifest_dir }}"
+        patterns:
+          - "*.yaml"
+          - "*.yml"
+        recurse: true
+      register: manifest_files
+
+    - name: Verify manifest files exist
+      ansible.builtin.assert:
+        that:
+          - manifest_files.matched | int > 0
+        fail_msg: "No Kubernetes YAML files were found."
+
+    - name: Create FlightOps namespace
+      kubernetes.core.k8s:
+        name: "{{ app_namespace }}"
+        api_version: v1
+        kind: Namespace
+        state: present
+
+    - name: Apply Kubernetes manifests
+      kubernetes.core.k8s:
+        src: "{{ item.path }}"
+        state: present
+      loop: "{{ manifest_files.files }}"
+      loop_control:
+        label: "{{ item.path }}"
