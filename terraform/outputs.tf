@@ -33,3 +33,8 @@ output "eks_node_group_name" {
   description = "EKS Node Group Name"
   value       = aws_eks_node_group.flightops.node_group_name
 }
+
+output "ecr_repository_url" {
+  description = "FlightOps ECR Repository URL"
+  value       = aws_ecr_repository.flightops.repository_url
+}

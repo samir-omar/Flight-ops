@@ -20,3 +20,11 @@ credentials
 
 # Backup files
 *.backup
+
+# Python cache and temporary backups
+__pycache__/
+*.py[cod]
+*.opensky-backup
+
+# Local nested Git metadata
+app/.git/

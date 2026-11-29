@@ -86,7 +86,7 @@ variable "eks_cluster_name" {
 variable "eks_cluster_public_access_cidrs" {
   description = "Allowed public IP addresses to access EKS API"
   type        = list(string)
-  default     = ["154.188.175.17/32"]
+  default     = ["197.63.207.104/32"]
 }
 
 # ==========================================
