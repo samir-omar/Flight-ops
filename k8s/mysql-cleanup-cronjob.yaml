@@ -36,6 +36,7 @@ spec:
                 - /bin/sh
                 - -c
                 - |
+                  set -e
                   echo "Starting cleanup..."
                   mysql -h "$DB_HOST" -u root "$DB_NAME" -e "DELETE FROM flight_weather WHERE STR_TO_DATE(LEFT(inserted_at, 19), '%Y-%m-%dT%H:%i:%s') < UTC_TIMESTAMP() - INTERVAL 7 DAY;"
                   echo "Cleanup finished successfully!"
