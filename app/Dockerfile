@@ -4,6 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
+RUN python -m pip install --no-cache-dir setuptools==84.2.1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
