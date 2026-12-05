@@ -28,3 +28,8 @@ __pycache__/
 
 # Local nested Git metadata
 app/.git/
+
+# Terraform plan files and state backups
+*.tfplan
+*.tfplan.*
+terraform-state-backup*.json
