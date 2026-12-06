@@ -86,7 +86,7 @@ variable "eks_cluster_name" {
 variable "eks_cluster_public_access_cidrs" {
   description = "Allowed public IP addresses to access EKS API"
   type        = list(string)
-  default     = ["197.63.207.104/32"]
+  default     = ["197.63.207.104/32", "197.63.255.63/32", "154.188.117.195/32", "154.183.1.223/32"]
 }
 
 # ==========================================
@@ -102,7 +102,7 @@ variable "eks_node_instance_type" {
 variable "eks_node_desired_size" {
   description = "Desired number of worker nodes"
   type        = number
-  default     = 1
+  default     = 2
 }
 
 variable "eks_node_min_size" {

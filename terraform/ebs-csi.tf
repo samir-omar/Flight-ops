@@ -1,6 +1,6 @@
 # Get EKS cluster OIDC information
 data "aws_eks_cluster" "flightops" {
-  name = aws_eks_cluster.flightops.name
+  name = var.eks_cluster_name
 }
 
 # Get OIDC TLS certificate
@@ -61,7 +61,7 @@ resource "aws_iam_role_policy_attachment" "ebs_csi_driver" {
 
 # Install EBS CSI Driver Add-on
 resource "aws_eks_addon" "ebs_csi_driver" {
-  cluster_name = aws_eks_cluster.flightops.name
+  cluster_name = var.eks_cluster_name
   addon_name   = "aws-ebs-csi-driver"
 
   service_account_role_arn = aws_iam_role.ebs_csi_driver.arn
