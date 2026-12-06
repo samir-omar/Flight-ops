@@ -48,7 +48,7 @@ spec:
       serviceAccountName: flightops-sa
       containers:
         - name: ingestion
-          image: 611987430291.dkr.ecr.eu-north-1.amazonaws.com/flightops-ingestion:197bd5be5a731a00cb047c8e5e88de60b1e1f42f
+          image: 611987430291.dkr.ecr.eu-north-1.amazonaws.com/flightops-ingestion:8b2b73d28fd9d4ee853d5b47c91b18f8eb296426
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
